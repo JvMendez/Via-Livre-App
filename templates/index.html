@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Via Livre - Predição de Rotas Inteligentes</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="../static/img/Road trip  (2).png" alt="Via Livre">
+            <p class="subtitle">Sistema Inteligente de Predição de Rotas</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-panel">
+                <h2>Configurar Rota</h2>
+                
+                <form id="rotaForm">
+                    <div class="form-group">
+                        <label for="origem">Rua de Origem</label>
+                        <select id="origem" name="origem" required>
+                            <option value="">Selecione...</option>
+                            <option value="A">Rua A</option>
+                            <option value="B">Rua B</option>
+                            <option value="C">Rua C</option>
+                            <option value="D">Rua D</option>
+                            <option value="E">Rua E</option>
+                            <option value="F">Rua F</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospital">Hospital de Destino</label>
+                        <select id="hospital" name="hospital" required>
+                            <option value="">Selecione...</option>
+                            <option value="H1">Hospital H1</option>
+                            <option value="H2">Hospital H2</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hora">Hora (0-23)</label>
+                            <input type="number" id="hora" name="hora" min="0" max="23" value="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dia">Dia da Semana</label>
+                            <select id="dia" name="dia" required>
+                                <option value="0">Domingo</option>
+                                <option value="1" selected>Segunda</option>
+                                <option value="2">Terça</option>
+                                <option value="3">Quarta</option>
+                                <option value="4">Quinta</option>
+                                <option value="5">Sexta</option>
+                                <option value="6">Sábado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fluxo">Fluxo de Tráfego (0-200)</label>
+                            <input type="number" id="fluxo" name="fluxo" min="0" max="200" value="100" required>
+                            <small>Estimativa do fluxo de veículos</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clima">Condição do Clima</label>
+                            <select id="clima" name="clima" required>
+                                <option value="0" selected>Claro</option>
+                                <option value="1">Chuva</option>
+                                <option value="2">Neblina</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="calcularBtn">
+                        <span class="btn-text">Calcular Melhor Rota</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-panel" id="resultPanel" style="display: none;">
+                <h2>Resultado</h2>
+                <div class="result-content">
+                    <div class="route-info">
+                        <div class="info-card">
+                            <span class="info-label">Rota Encontrada:</span>
+                            <span class="info-value" id="rotaCaminho">-</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-label">Peso Total:</span>
+                            <span class="info-value" id="rotaPeso">-</span>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                        <img id="grafoImagem" src="" alt="Grafo da Rota" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
